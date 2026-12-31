@@ -6,6 +6,10 @@ const photoButton = document.querySelector("#open-photo");
 const closePhotoButton = document.querySelector("#close-photo");
 const rsvpButton = document.querySelector(".rsvp");
 const contact = document.querySelector("#contact");
+const touchSnowLayer = document.createElement("div");
+touchSnowLayer.className = "touch-snow-layer";
+touchSnowLayer.setAttribute("aria-hidden", "true");
+document.body.append(touchSnowLayer);
 
 document.body.classList.add("locked");
 
@@ -28,6 +32,26 @@ closePhotoButton.addEventListener("click", () => photoDialog.close());
 photoDialog.addEventListener("click", event => {
   if (event.target === photoDialog) photoDialog.close();
 });
+
+let lastTouchSnowAt = 0;
+document.addEventListener("pointermove", event => {
+  if (event.pointerType !== "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const now = performance.now();
+  if (now - lastTouchSnowAt < 48) return;
+  lastTouchSnowAt = now;
+
+  const flake = document.createElement("span");
+  flake.className = "touch-snowflake";
+  flake.textContent = "❄";
+  flake.style.left = `${event.clientX}px`;
+  flake.style.top = `${event.clientY}px`;
+  flake.style.setProperty("--flake-size", `${8 + Math.random() * 8}px`);
+  flake.style.setProperty("--flake-drift", `${Math.round((Math.random() - 0.5) * 54)}px`);
+  flake.style.setProperty("--flake-drop", `${34 + Math.round(Math.random() * 44)}px`);
+  flake.style.setProperty("--flake-spin", `${Math.round((Math.random() - 0.5) * 180)}deg`);
+  flake.addEventListener("animationend", () => flake.remove(), { once: true });
+  touchSnowLayer.append(flake);
+}, { passive: true });
 
 rsvpButton.addEventListener("click", event => {
   event.preventDefault();
