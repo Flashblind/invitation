@@ -118,7 +118,7 @@ button, a { font: inherit; }
 .rsvp:hover { color: #fff9ed; background: #a96834; }
 .contact { margin: 19px 0 0; color: #9a7a58; font-size: 12px; line-height: 1.5; }
 .contact a { color: inherit; text-decoration-color: #c49a6a; text-underline-offset: 3px; }
-.address-block { display: flex; align-items: center; justify-content: center; gap: 11px; max-width: 410px; margin: 19px auto 0; }
+.address-block { display: flex; align-items: center; justify-content: center; gap: 5px; max-width: 410px; margin: 28px auto 0; }
 .venue-logo { display: block; width: min(22vw, 100px); height: auto; flex: 0 0 auto; object-fit: contain; }
 .contact.address { max-width: 285px; margin: 0; text-align: left; }
 .contact.is-highlighted a { display: inline-block; color: #174f84; font-weight: 700; animation: phone-pulse 650ms ease-in-out 2; }
