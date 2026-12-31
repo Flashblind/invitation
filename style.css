@@ -181,7 +181,7 @@ footer span { color: #568bc1; }
 .bike-wish { padding: 34px 15px 42px; border-top: 1px solid rgba(60,105,151,.28); text-align: center; }
 .bike-wish h2 { margin: 5px 0 8px; font-size: 52px; }
 .bike-copy { margin: 0 auto 18px; color: #344f70; font-family: "Cormorant Garamond", Georgia, serif; font-size: 18px; line-height: 1.5; }
-.bike-photo { display: block; width: min(100%, 460px); max-height: 620px; margin: 0 auto; object-fit: contain; border: 1px solid rgba(60,105,151,.28); border-radius: 22px; background: #fff; box-shadow: 0 14px 38px rgba(43,78,114,.12); }
+.bike-photo { display: block; width: min(100%, 460px); aspect-ratio: 1 / 1; margin: 0 auto; object-fit: cover; object-position: center; border: 1px solid rgba(60,105,151,.28); border-radius: 22px; background: #fff; box-shadow: 0 14px 38px rgba(43,78,114,.12); }
 @keyframes seal-pulse { 0%, 100% { box-shadow: 0 12px 27px rgba(37,82,128,.26), inset 0 2px 7px rgba(255,255,255,.43), inset 0 -8px 12px rgba(22,52,83,.28); } 50% { box-shadow: 0 14px 34px rgba(37,82,128,.38), inset 0 2px 7px rgba(255,255,255,.47), inset 0 -8px 12px rgba(22,52,83,.28); } }
 @keyframes snowfall { 0% { opacity: 0; transform: translate3d(0,-20px,0) rotate(0); } 12% { opacity: .9; } 100% { opacity: 0; transform: translate3d(28px,110vh,0) rotate(300deg); } }
 .portrait-stage { position: relative; z-index: 2; margin: 30px auto 0; text-align: center; }
