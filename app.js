@@ -3,6 +3,7 @@ const invitation = document.querySelector("#invitation");
 const openButton = document.querySelector("#open-invitation");
 const photoDialog = document.querySelector("#photo-lightbox");
 const photoButton = document.querySelector("#open-photo");
+const lightboxImage = photoDialog.querySelector("img");
 const closePhotoButton = document.querySelector("#close-photo");
 const rsvpButton = document.querySelector(".rsvp");
 const contact = document.querySelector("#contact");
@@ -27,7 +28,12 @@ openButton.addEventListener("click", () => {
   }, 900);
 });
 
-photoButton.addEventListener("click", () => photoDialog.showModal());
+photoButton.addEventListener("click", event => {
+  photoDialog.showModal();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setPhotoTilt(lightboxImage, event.clientX, event.clientY);
+  window.setTimeout(() => resetPhotoTilt(lightboxImage), 320);
+});
 closePhotoButton.addEventListener("click", () => photoDialog.close());
 photoDialog.addEventListener("click", event => {
   if (event.target === photoDialog) photoDialog.close();
@@ -74,23 +80,45 @@ rsvpButton.addEventListener("click", event => {
   window.setTimeout(() => contact.classList.remove("is-highlighted"), 1500);
 });
 
+function setPhotoTilt(target, clientX, clientY) {
+  const bounds = target.getBoundingClientRect();
+  const x = (clientX - bounds.left) / bounds.width - 0.5;
+  const y = (clientY - bounds.top) / bounds.height - 0.5;
+  target.style.setProperty("--tilt-x", `${-y * 14}deg`);
+  target.style.setProperty("--tilt-y", `${x * 16}deg`);
+  if (target === photoButton) {
+    target.style.setProperty("--shine-x", `${x * 180}px`);
+    target.style.setProperty("--shine-y", `${y * 180}px`);
+  }
+}
+
+function resetPhotoTilt(target) {
+  target.style.setProperty("--tilt-x", "0deg");
+  target.style.setProperty("--tilt-y", "0deg");
+  if (target === photoButton) {
+    target.style.setProperty("--shine-x", "0px");
+    target.style.setProperty("--shine-y", "0px");
+  }
+}
+
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  photoButton.addEventListener("pointermove", event => {
-    if (event.pointerType !== "mouse") return;
-
-    const bounds = photoButton.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    photoButton.style.setProperty("--tilt-x", `${-y * 14}deg`);
-    photoButton.style.setProperty("--tilt-y", `${x * 16}deg`);
-    photoButton.style.setProperty("--shine-x", `${x * 180}px`);
-    photoButton.style.setProperty("--shine-y", `${y * 180}px`);
-  });
-
-  photoButton.addEventListener("pointerleave", () => {
-    photoButton.style.setProperty("--tilt-x", "0deg");
-    photoButton.style.setProperty("--tilt-y", "0deg");
-    photoButton.style.setProperty("--shine-x", "0px");
-    photoButton.style.setProperty("--shine-y", "0px");
-  });
+  for (const target of [photoButton, lightboxImage]) {
+    target.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch" || event.pointerType === "pen") {
+        setPhotoTilt(target, event.clientX, event.clientY);
+      }
+    }, { passive: true });
+    target.addEventListener("pointermove", event => {
+      if (event.pointerType === "mouse" || event.pointerType === "touch" || event.pointerType === "pen") {
+        setPhotoTilt(target, event.clientX, event.clientY);
+      }
+    }, { passive: true });
+    target.addEventListener("pointerleave", () => resetPhotoTilt(target));
+    target.addEventListener("touchmove", event => {
+      const touch = event.touches?.[0] ?? event.changedTouches?.[0];
+      if (touch) setPhotoTilt(target, touch.clientX, touch.clientY);
+    }, { passive: true });
+    target.addEventListener("touchend", () => window.setTimeout(() => resetPhotoTilt(target), 220), { passive: true });
+    target.addEventListener("touchcancel", () => resetPhotoTilt(target), { passive: true });
+  }
 }

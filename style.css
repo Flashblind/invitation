@@ -118,6 +118,9 @@ button, a { font: inherit; }
 .rsvp:hover { color: #fff9ed; background: #a96834; }
 .contact { margin: 19px 0 0; color: #9a7a58; font-size: 12px; line-height: 1.5; }
 .contact a { color: inherit; text-decoration-color: #c49a6a; text-underline-offset: 3px; }
+.address-block { display: flex; align-items: center; justify-content: center; gap: 11px; max-width: 410px; margin: 19px auto 0; }
+.venue-logo { display: block; width: min(22vw, 100px); height: auto; flex: 0 0 auto; object-fit: contain; }
+.contact.address { max-width: 285px; margin: 0; text-align: left; }
 .contact.is-highlighted a { display: inline-block; color: #174f84; font-weight: 700; animation: phone-pulse 650ms ease-in-out 2; }
 footer { padding: 16px 0 max(22px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(178,132,83,.2); color: #927453; font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; font-style: italic; text-align: center; }
 footer span { color: #b66c3d; }
@@ -214,7 +217,7 @@ footer span { color: #568bc1; }
 .photo-lightbox { position: fixed; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 42px 18px 22px; overflow: hidden; border: 0; color: #f7f8ee; background: rgba(22,34,20,.94); }
 .photo-lightbox[open] { display: grid; place-content: center; justify-items: center; }
 .photo-lightbox::backdrop { background: rgba(16,24,15,.86); backdrop-filter: blur(10px); }
-.photo-lightbox img { display: block; width: auto; height: auto; max-width: min(92vw, 900px); max-height: calc(100dvh - 100px); object-fit: contain; border-radius: 14px; box-shadow: 0 20px 70px rgba(0,0,0,.38); }
+.photo-lightbox img { display: block; width: auto; height: auto; max-width: min(92vw, 900px); max-height: calc(100dvh - 100px); object-fit: contain; border-radius: 14px; box-shadow: 0 20px 70px rgba(0,0,0,.38); transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; transition: transform 150ms ease-out; }
 .photo-lightbox p { margin: 12px 0 0; color: #ecf4dc; font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; font-style: italic; }
 .lightbox-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: 42px; height: 42px; border: 1px solid rgba(242,255,230,.45); border-radius: 50%; color: white; background: rgba(50,76,40,.55); font-size: 29px; line-height: 1; cursor: pointer; }
 @media (max-width: 480px) { .portrait-stage { margin-top: 22px; } .portrait-trigger { width: min(100%, 410px); } .hero { padding-top: 30px; } }
