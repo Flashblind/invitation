@@ -60,6 +60,12 @@ async function enableDeviceTilt() {
 }
 
 photoButton.addEventListener("click", () => {
+  for (const target of [photoButton, lightboxImage]) {
+    target.classList.remove("tap-tilt");
+    void target.offsetWidth;
+    target.classList.add("tap-tilt");
+    window.setTimeout(() => target.classList.remove("tap-tilt"), 750);
+  }
   enableDeviceTilt();
   photoDialog.showModal();
 });
