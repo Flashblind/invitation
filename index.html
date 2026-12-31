@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#dceafa" />
+    <meta name="description" content="Запрошення Терези на день народження" />
+    <title>Терезі 6 років ✨ Запрошення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="sparkles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <div class="intro-content">
+        <div class="crown" aria-hidden="true"><span>❄︎</span></div>
+        <p class="style-tag">ЗИМОВА КАЗКА</p>
+        <p class="eyebrow">Для тебе є запрошення</p>
+        <h1 class="script" id="intro-title">Зимова пригода!</h1>
+        <button class="seal" id="open-invitation" type="button" aria-label="Відкрити запрошення">
+          <span class="seal-ring" aria-hidden="true"></span>
+          <span class="seal-icon" aria-hidden="true">❄</span>
+          <span class="seal-label">Відкрити</span>
+        </button>
+        <p class="intro-note">Торкнись печатки, щоб відкрити</p>
+        <div class="envelope" aria-hidden="true"><span>❄</span></div>
+      </div>
+      <span class="intro-footer">З любов’ю та передчуттям зустрічі</span>
+    </section>
+
+    <main class="invitation" id="invitation" aria-hidden="true">
+      <header class="topline"><span>ЗИМОВЕ ЗАПРОШЕННЯ</span><span class="topline-star">❄</span><span>ЧАС ДЛЯ БЕШКЕТУ</span></header>
+      <section class="hero">
+        <p class="eyebrow">У ліс, у казку, на день народження</p>
+        <h2 class="script hero-title" tabindex="-1">Бешкетувати<br />з Терезою!</h2>
+        <div class="divider"><span>❄</span></div>
+        <p class="hero-copy">Запрошую тебе на моє зимове свято —<br class="desktop-only" /> буде казково, весело й трішки бешкетно ✨</p>
+        <div class="portrait-stage">
+          <button class="portrait-trigger" id="open-photo" type="button" aria-label="Відкрити фото Терези на весь екран">
+            <img src="./portrait-cutout.png" alt="Тереза у білій сукні" fetchpriority="high" />
+          </button>
+        </div>
+        <div class="name-block">
+          <span class="name-caption">Головна зірка вечора</span>
+          <h3 class="name">Тереза</h3>
+          <span class="age">6 років</span>
+        </div>
+        <div class="date-stage">
+          <div class="event-characters" aria-hidden="true">
+            <img class="stage-grinch" src="./grinch-download.png" alt="" />
+            <img class="stage-mavka" src="./mavka-download.png" alt="" />
+          </div>
+          <div class="date-card">
+            <div class="when-cell"><span class="date-label">КОЛИ</span><strong>09 січня</strong><span class="time-badge"><span>ЧАС</span><strong>15:00</strong></span></div>
+            <span class="date-divider" aria-hidden="true"></span>
+            <div class="location-cell">
+              <span class="date-label">МІСЦЕ</span>
+              <strong>Країна Мрій</strong>
+              <span class="location-address">вул. Антоновича</span>
+              <span class="room-badge"><span>КІМНАТА</span><strong>«Мавка»</strong></span>
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="#details">деталі зустрічі <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="wishlist" id="wishlist" aria-labelledby="wishlist-title">
+        <div class="details-ornament" aria-hidden="true">✧</div>
+        <p class="eyebrow">Маленькі мрії для великого свята</p>
+        <h2 class="script" id="wishlist-title">Вішліст</h2>
+        <p class="wishlist-copy">Якщо захочеш обрати подарунок — ось мої побажання 💙</p>
+        <a class="wishlist-link" href="https://rewish.io/XKUGAA/wishes#835856" target="_blank" rel="noopener noreferrer">Переглянути вішліст <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="details" id="details">
+        <div class="details-ornament" aria-hidden="true">❄</div>
+        <p class="eyebrow">Твоя присутність — найкращий подарунок</p>
+        <h2 class="script">До зустрічі!</h2>
+        <p class="details-copy">Будь ласка, дай знати, чи зможеш прийти,<br />до <strong>потрібної дати</strong>.</p>
+        <a class="rsvp" href="#details">Підтвердити присутність</a>
+        <p class="contact">Телефон для відповіді: <span>додати контакт</span></p>
+      </section>
+      <footer>З нетерпінням чекаю на тебе <span>♡</span></footer>
+    </main>
+
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Фото Терези">
+      <button class="lightbox-close" id="close-photo" type="button" aria-label="Закрити фото">×</button>
+      <img src="./portrait-cutout.png" alt="Тереза у білій сукні" />
+      <p>Тереза · 6 років</p>
+    </dialog>
+  </body>
+</html>
